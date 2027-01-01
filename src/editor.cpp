@@ -425,20 +425,6 @@ namespace ap {
         m_hud->addChild(m_info);
 
        // Touch controlsauto* backLabel = CCLabelBMFont::create("BACK", "goldFont.fnt");
-auto* keys = CCLabelBMFont::create(
-    fmt::format(
-        "Left / A: back    Right / D: forward (hold to go faster) Jump held: press on those ticks    {}: let the bot go on",
-        keyName(Action::Edit)
-    ).c_str(),
-    "chatFont.fnt"
-);
-keys->setScale(.42f);
-keys->setPosition({winSize.width / 2.f, 12.f});
-keys->setOpacity(220);
-m_hud->addChild(keys);
-
-m_timeline = CCDrawNode::create();
-m_hud->addChild(m_timeline);
 );
 
 auto* menu = CCMenu::create();
