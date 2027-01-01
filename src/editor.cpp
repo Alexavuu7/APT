@@ -424,22 +424,20 @@ namespace ap {
         m_info->setPosition({winSize.width / 2.f, winSize.height - 36.f});
         m_hud->addChild(m_info);
 
-       // Touch controlsauto* backLabel = CCLabelBMFont::create("BACK", "goldFont.fnt");
+     auto* keys = CCLabelBMFont::create(
+    fmt::format(
+        "Left / A: back    Right / D: forward (hold to go faster) Jump held: press on those ticks    {}: let the bot go on",
+        keyName(Action::Edit)
+    ).c_str(),
+    "chatFont.fnt"
 );
-
-auto* menu = CCMenu::create();
-menu->addChild(backButton);
-menu->addChild(forwardButton);
-
-backButton->setPosition({-winSize.width / 4.f, 0.f});
-forwardButton->setPosition({winSize.width / 4.f, 0.f});
-
-menu->setPosition({winSize.width / 2.f, 45.f});
-m_hud->addChild(menu);
+keys->setScale(.42f);
+keys->setPosition({winSize.width / 2.f, 12.f});
+keys->setOpacity(220);
+m_hud->addChild(keys);
 
 m_timeline = CCDrawNode::create();
 m_hud->addChild(m_timeline);
-    }
 
     // tick, time, jump state, and the presses around the cursor (2 s each side)
     void Editor::updateHud() {
