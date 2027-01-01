@@ -277,7 +277,58 @@ namespace {
         }
     }
 }
+class APTTouchControls : public CCNode {
+public:
+    static APTTouchControls* create() {
+        auto* node = new APTTouchControls();
+        if (node && node->init()) {
+            node->autorelease();
+            return node;
+        }
+        delete node;
+        return nullptr;
+    }
 
+    bool init() {
+        if (!CCNode::init()) return false;
+
+        auto size = CCDirector::sharedDirector()->getWinSize();
+        auto* menu = CCMenu::create();
+        menu->setPosition({0.f, 0.f});
+        addChild(menu);
+
+        auto addButton = [&](char const* title, SEL_MenuHandler callback, int row) {
+            auto* sprite = ButtonSprite::create(
+                title, 78, true, "goldFont.fnt",
+                "GJ_button_04.png", 26.f, .55f
+            );
+            auto* item = CCMenuItemSpriteExtra::create(sprite, this, callback);
+            item->setPosition({
+                size.width - 48.f,
+                size.height - 48.f - 32.f * row
+            });
+            menu->addChild(item);
+        };
+
+        addButton("MENU", menu_selector(APTTouchControls::onMenu), 0);
+        addButton("LIVE", menu_selector(APTTouchControls::onLive), 1);
+        addButton("EDIT", menu_selector(APTTouchControls::onEdit), 2);
+        addButton("OFFLINE", menu_selector(APTTouchControls::onOffline), 3);
+        addButton("PLAY", menu_selector(APTTouchControls::onPlay), 4);
+        addButton("SAVE", menu_selector(APTTouchControls::onSave), 5);
+        addButton("RECORD", menu_selector(APTTouchControls::onRecord), 6);
+
+        return true;
+    }
+
+    void onMenu(CCObject*) { ap::ui::toggleMenu(); }
+    void onLive(CCObject*) { ap::actions::solve(true); }
+    void onEdit(CCObject*) { ap::Editor::get().toggle(); }
+    void onOffline(CCObject*) { ap::actions::solve(false); }
+    void onPlay(CCObject*) { ap::actions::play(); }
+    void onSave(CCObject*) { ap::actions::exportMacro(); }
+    void onRecord(CCObject*) { ap::actions::record(); }
+};
 class $modify(APPlayLayer, PlayLayer){
 // called once the level is loaded, before the first frame
 void setupHasCompleted(){
@@ -286,6 +337,9 @@ void setupHasCompleted(){
     Engine::get().captureFresh(this);
     collectTransformCandidates(this);
     ap::Overlay::attach(this);
+
+    if (auto* controls = APTTouchControls::create())
+    this->addChild(controls, 1200);
     ap::Recorder::get().onLevelLoaded(this);
     SimPlanner::get().onLevelLoaded(this);
     ap::Editor::get().onLevelLoaded(this);
