@@ -424,19 +424,21 @@ namespace ap {
         m_info->setPosition({winSize.width / 2.f, winSize.height - 36.f});
         m_hud->addChild(m_info);
 
-       // Touch controls
-auto* backLabel = CCLabelBMFont::create("BACK", "goldFont.fnt");
-auto* backButton = CCMenuItemLabel::create(
-    backLabel,
-    this,
-    menu_selector(Editor::onBackTouch)
+       // Touch controlsauto* backLabel = CCLabelBMFont::create("BACK", "goldFont.fnt");
+auto* keys = CCLabelBMFont::create(
+    fmt::format(
+        "Left / A: back    Right / D: forward (hold to go faster) Jump held: press on those ticks    {}: let the bot go on",
+        keyName(Action::Edit)
+    ).c_str(),
+    "chatFont.fnt"
 );
+keys->setScale(.42f);
+keys->setPosition({winSize.width / 2.f, 12.f});
+keys->setOpacity(220);
+m_hud->addChild(keys);
 
-auto* forwardLabel = CCLabelBMFont::create("FORWARD", "goldFont.fnt");
-auto* forwardButton = CCMenuItemLabel::create(
-    forwardLabel,
-    this,
-    menu_selector(Editor::onForwardTouch)
+m_timeline = CCDrawNode::create();
+m_hud->addChild(m_timeline);
 );
 
 auto* menu = CCMenu::create();
