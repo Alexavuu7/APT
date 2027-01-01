@@ -438,6 +438,7 @@ m_hud->addChild(keys);
 
 m_timeline = CCDrawNode::create();
 m_hud->addChild(m_timeline);
+}
 
     // tick, time, jump state, and the presses around the cursor (2 s each side)
     void Editor::updateHud() {
